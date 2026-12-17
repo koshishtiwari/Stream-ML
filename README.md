@@ -1,4 +1,4 @@
-# StreamGuard
+# Stream-ML
 
 **Closed-loop ML observability, automated root-cause analysis, and safeguarded
 autonomous remediation.**
