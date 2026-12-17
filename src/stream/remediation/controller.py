@@ -12,21 +12,21 @@ from typing import Any, Callable
 import joblib
 import numpy as np
 
-from streamguard.common.config import FEATURE_COLUMNS, Settings
-from streamguard.common.schemas import (
+from stream.common.config import FEATURE_COLUMNS, Settings
+from stream.common.schemas import (
     AuditLogEntry,
     IncidentStatus,
     IncidentType,
     RootCauseReport,
     RoutingPolicy,
 )
-from streamguard.detectors.data_drift import DataDriftResult
-from streamguard.detectors.latency import LatencySLOSnapshot
-from streamguard.detectors.performance import LabeledObservation, PerformanceSnapshot
-from streamguard.models.train import train_adapted_challenger
-from streamguard.rca.analyzer import RootCauseAnalyzer
+from stream.detectors.data_drift import DataDriftResult
+from stream.detectors.latency import LatencySLOSnapshot
+from stream.detectors.performance import LabeledObservation, PerformanceSnapshot
+from stream.models.train import train_adapted_challenger
+from stream.rca.analyzer import RootCauseAnalyzer
 
-logger = logging.getLogger("streamguard.remediation")
+logger = logging.getLogger("stream.remediation")
 
 
 @dataclass

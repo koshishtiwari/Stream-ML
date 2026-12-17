@@ -20,19 +20,19 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import RobustScaler, StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-from streamguard.common.config import (
+from stream.common.config import (
     CATEGORICAL_FEATURES,
     CONTINUOUS_FEATURES,
     CORE_FALLBACK_FEATURES,
     FEATURE_COLUMNS,
     Settings,
 )
-from streamguard.models.dataset import (
+from stream.models.dataset import (
     extract_feature_matrix,
     get_elec2_splits,
     period_to_regime,
 )
-from streamguard.models.wrapper import CalibratedModel
+from stream.models.wrapper import CalibratedModel
 
 
 def _fit_isotonic(raw_probs: np.ndarray, y_true: np.ndarray) -> IsotonicRegression:

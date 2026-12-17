@@ -48,7 +48,7 @@ verified mitigations with zero-configuration local deployment.
   (`P(Y|X)` flip)**, realized accuracy fell to **24.0%** while CBPE (`75.6%`),
   ATC (`77.0%`), and Entropy (`76.5%`) remained blind (**`0.5159` MAE**). On
   **real 1998 ELEC2 deregulation drift**, tree extrapolation + `P(Y|X)` shift
-  caused `0.2094` MAE (`83.0%` est vs `63.9%` realized). StreamGuard monitors
+  caused `0.2094` MAE (`83.0%` est vs `63.9%` realized). Stream-ML monitors
   the **`CBPE − Realized` divergence** once delayed labels arrive to trigger
   concept-drift retraining
   ([evaluate_estimators.py](experiments/evaluate_estimators.py)).
@@ -86,7 +86,7 @@ Measured on **Apple M4 (10-core, 16 GB RAM, OrbStack Linux/ARM64 Docker)**
 
 Executed live against the 5-container Docker stack using unseen stationary ELEC2
 traffic (`4,512` intervals split by whole 48-slot days to eliminate
-autocorrelation leakage; [runner.py](src/streamguard/chaos/runner.py),
+autocorrelation leakage; [runner.py](src/stream/chaos/runner.py),
 [results](artifacts/results/chaos_demo_results.json)):
 
 | Chaos Scenario                       | Detected Incident          |   TTD   |   MTTR   | Autonomous Action & Verified Outcome                                                                    |
@@ -124,9 +124,9 @@ make down       # Tear down containers and volumes
 - **Architecture & Trade-offs:** [DECISIONS.md](DECISIONS.md)
 - **Footprint:** `3,956` lines of core runtime Python (`6,412` total including
   tests, experiments, chaos runner, and IaC/dashboards):
-  - `src/streamguard/serving/` (`420` LOC) · `src/streamguard/detectors/` (`993`
-    LOC) · `src/streamguard/rca/` (`514` LOC)
-  - `src/streamguard/remediation/` (`881` LOC) · `src/streamguard/monitor/`
-    (`743` LOC) · `src/streamguard/models/` (`544` LOC)
-  - `src/streamguard/common/` (`258` LOC) · `src/streamguard/chaos/` + `tests/`
+  - `src/stream/serving/` (`420` LOC) · `src/stream/detectors/` (`993`
+    LOC) · `src/stream/rca/` (`514` LOC)
+  - `src/stream/remediation/` (`881` LOC) · `src/stream/monitor/`
+    (`743` LOC) · `src/stream/models/` (`544` LOC)
+  - `src/stream/common/` (`258` LOC) · `src/stream/chaos/` + `tests/`
     (`728` LOC) · `experiments/` (`933` LOC) · `infra/` (`398` LOC)

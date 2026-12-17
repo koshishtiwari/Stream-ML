@@ -12,7 +12,7 @@ services:
 
   serving:
     build: .
-    command: ["uvicorn", "streamguard.serving.app:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
+    command: ["uvicorn", "stream.serving.app:app", "--host", "0.0.0.0", "--port", "8000", "--log-level", "warning"]
     ports:
       - "8000:8000"
     environment:
@@ -35,14 +35,14 @@ services:
 
   monitor:
     build: .
-    command: ["uvicorn", "streamguard.monitor.app:app", "--host", "0.0.0.0", "--port", "8001", "--log-level", "info"]
+    command: ["uvicorn", "stream.monitor.app:app", "--host", "0.0.0.0", "--port", "8001", "--log-level", "info"]
     ports:
       - "8001:8001"
     environment:
       - REDIS_URL=redis://redis:6379/0
       - SERVING_URL=http://serving:8000
       - ARTIFACTS_DIR=/app/artifacts
-      - SQLITE_DB_PATH=/app/artifacts/runtime/streamguard.db
+      - SQLITE_DB_PATH=/app/artifacts/runtime/stream.db
       - EVAL_INTERVAL_S=1.0
       - REMEDIATION_COOLDOWN_S=6.0
       - VERIFICATION_WINDOW_S=6.0

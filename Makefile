@@ -2,20 +2,20 @@
 
 setup:
 	uv sync --python 3.12 --extra dev
-	uv run python -m streamguard.models.train
+	uv run python -m stream.models.train
 
 train:
-	uv run python -m streamguard.models.train
+	uv run python -m stream.models.train
 
 up:
-	uv run python -m streamguard.models.train
+	uv run python -m stream.models.train
 	docker compose up -d --build
 
 down:
 	docker compose down -v --remove-orphans
 
 demo: setup up
-	uv run python -m streamguard.chaos.runner
+	uv run python -m stream.chaos.runner
 
 test:
 	uv run pytest -v

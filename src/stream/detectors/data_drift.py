@@ -13,8 +13,8 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.preprocessing import StandardScaler
 
-from streamguard.common.config import CATEGORICAL_FEATURES, CONTINUOUS_FEATURES, FEATURE_COLUMNS
-from streamguard.models.dataset import period_to_regime
+from stream.common.config import CATEGORICAL_FEATURES, CONTINUOUS_FEATURES, FEATURE_COLUMNS
+from stream.models.dataset import period_to_regime
 
 
 def bh_fdr_adjust(p_values: list[float]) -> list[float]:

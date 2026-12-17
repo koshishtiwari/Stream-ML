@@ -7,7 +7,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from streamguard.common.schemas import AuditLogEntry, RootCauseReport
+from stream.common.schemas import AuditLogEntry, RootCauseReport
 
 
 class IncidentStore:

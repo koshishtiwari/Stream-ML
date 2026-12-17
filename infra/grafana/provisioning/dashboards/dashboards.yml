@@ -1,9 +1,9 @@
 apiVersion: 1
 
 providers:
-  - name: "StreamGuard Dashboards"
+  - name: "Stream-ML Dashboards"
     orgId: 1
-    folder: "StreamGuard"
+    folder: "Stream-ML"
     type: file
     disableDeletion: false
     editable: true

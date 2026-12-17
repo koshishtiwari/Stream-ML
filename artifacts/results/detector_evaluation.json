@@ -12,7 +12,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 0.6,
       "recall_real_elec2": 1.0,
-      "mean_ms_per_window": 10.064
+      "mean_ms_per_window": 7.949
     },
     "KS + BH-FDR (q<0.01)": {
       "precision": 0.8108,
@@ -25,7 +25,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 0.0,
       "recall_real_elec2": 1.0,
-      "mean_ms_per_window": 10.114
+      "mean_ms_per_window": 7.987
     },
     "PSI (>0.25)": {
       "precision": 0.8333,
@@ -38,7 +38,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 0.0,
       "recall_real_elec2": 1.0,
-      "mean_ms_per_window": 0.282
+      "mean_ms_per_window": 0.219
     },
     "Wasserstein-1 (>0.35)": {
       "precision": 0.7848,
@@ -51,9 +51,9 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 0.3333,
       "recall_real_elec2": 0.8,
-      "mean_ms_per_window": 3.307
+      "mean_ms_per_window": 2.876
     },
-    "StreamGuard (FDR+Effect+Regime)": {
+    "Stream-ML (FDR+Effect+Regime)": {
       "precision": 1.0,
       "recall": 0.9867,
       "f1": 0.9933,
@@ -64,7 +64,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 1.0,
       "recall_real_elec2": 0.9333,
-      "mean_ms_per_window": 18.009
+      "mean_ms_per_window": 15.222
     },
     "PCA Recon Error (MV)": {
       "precision": 1.0,
@@ -77,7 +77,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 1.0,
       "recall_real_elec2": 0.0,
-      "mean_ms_per_window": 2.522
+      "mean_ms_per_window": 2.291
     },
     "RBF-Kernel MMD (MV)": {
       "precision": 0.8605,
@@ -90,7 +90,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 0.9333,
       "recall_real_elec2": 1.0,
-      "mean_ms_per_window": 2.767
+      "mean_ms_per_window": 2.539
     },
     "Domain Classifier AUC (MV)": {
       "precision": 0.8621,
@@ -103,7 +103,7 @@
       "recall_2.0sigma": 1.0,
       "recall_mv_corr_only": 1.0,
       "recall_real_elec2": 1.0,
-      "mean_ms_per_window": 24.205
+      "mean_ms_per_window": 19.877
     }
   },
   "streaming_methods": {
@@ -112,19 +112,19 @@
         "detected": true,
         "delay_samples": 31,
         "pre_onset_false_alarms": 0,
-        "ms_per_200_samples": 0.185
+        "ms_per_200_samples": 0.105
       },
       "River PageHinkley": {
         "detected": true,
         "delay_samples": 5,
         "pre_onset_false_alarms": 0,
-        "ms_per_200_samples": 0.099
+        "ms_per_200_samples": 0.126
       },
       "River KSWIN": {
         "detected": true,
         "delay_samples": 387,
         "pre_onset_false_alarms": 2,
-        "ms_per_200_samples": 69.526
+        "ms_per_200_samples": 51.443
       }
     },
     "gradual_0_to_2.0sigma": {
@@ -132,19 +132,19 @@
         "detected": true,
         "delay_samples": 287,
         "pre_onset_false_alarms": 0,
-        "ms_per_200_samples": 0.051
+        "ms_per_200_samples": 0.034
       },
       "River PageHinkley": {
         "detected": true,
         "delay_samples": 170,
         "pre_onset_false_alarms": 0,
-        "ms_per_200_samples": 0.102
+        "ms_per_200_samples": 0.093
       },
       "River KSWIN": {
         "detected": true,
         "delay_samples": 207,
         "pre_onset_false_alarms": 2,
-        "ms_per_200_samples": 15.591
+        "ms_per_200_samples": 13.494
       }
     }
   }

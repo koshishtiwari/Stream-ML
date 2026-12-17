@@ -1,7 +1,7 @@
 {
-  "uid": "streamguard-remediation",
-  "title": "StreamGuard — 03 Closed-Loop Remediation & Incidents",
-  "tags": ["streamguard", "remediation", "rca"],
+  "uid": "stream-ml-remediation",
+  "title": "Stream-ML — 03 Closed-Loop Remediation & Incidents",
+  "tags": ["stream", "remediation", "rca"],
   "timezone": "browser",
   "refresh": "2s",
   "time": { "from": "now-15m", "to": "now" },
@@ -13,7 +13,7 @@
       "title": "Autonomous Traffic Routing Weights Over Time",
       "gridPos": { "h": 8, "w": 16, "x": 0, "y": 0 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_control_routing_weight", "legendFormat": "{{model}}", "refId": "A" }],
+      "targets": [{ "expr": "stream_ml_control_routing_weight", "legendFormat": "{{model}}", "refId": "A" }],
       "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0, "max": 1, "custom": { "fillOpacity": 25 } } }
     },
     {
@@ -22,7 +22,7 @@
       "title": "Circuit Breaker State (0=Closed, 1=Open)",
       "gridPos": { "h": 4, "w": 8, "x": 16, "y": 0 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_circuit_breaker_open", "refId": "A" }],
+      "targets": [{ "expr": "stream_ml_circuit_breaker_open", "refId": "A" }],
       "fieldConfig": {
         "defaults": {
           "thresholds": { "mode": "absolute", "steps": [{ "color": "green", "value": null }, { "color": "red", "value": 1 }] }
@@ -35,7 +35,7 @@
       "title": "Total Resolved Mitigations",
       "gridPos": { "h": 4, "w": 8, "x": 16, "y": 4 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "sum(streamguard_remediations_total{outcome=\"RESOLVED\"})", "refId": "A" }]
+      "targets": [{ "expr": "sum(stream_ml_remediations_total{outcome=\"RESOLVED\"})", "refId": "A" }]
     },
     {
       "id": 4,
@@ -43,7 +43,7 @@
       "title": "Detected Incidents by Type (Cumulative)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_incidents_total", "legendFormat": "{{incident_type}} ({{severity}})", "refId": "A" }]
+      "targets": [{ "expr": "stream_ml_incidents_total", "legendFormat": "{{incident_type}} ({{severity}})", "refId": "A" }]
     },
     {
       "id": 5,
@@ -51,7 +51,7 @@
       "title": "Autonomous Actions by Outcome (Cumulative)",
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_remediations_total", "legendFormat": "{{action}} [{{outcome}}]", "refId": "A" }]
+      "targets": [{ "expr": "stream_ml_remediations_total", "legendFormat": "{{action}} [{{outcome}}]", "refId": "A" }]
     }
   ]
 }

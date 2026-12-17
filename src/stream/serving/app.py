@@ -17,8 +17,8 @@ import redis.asyncio as aioredis
 from fastapi import FastAPI, HTTPException, Response
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 
-from streamguard.common.config import FEATURE_COLUMNS, get_settings
-from streamguard.common.schemas import (
+from stream.common.config import FEATURE_COLUMNS, get_settings
+from stream.common.schemas import (
     FaultConfig,
     LabelBatchRequest,
     PredictRequest,
@@ -26,40 +26,40 @@ from streamguard.common.schemas import (
     RoutingPolicy,
     StageLatencies,
 )
-from streamguard.models.train import train_all_models
-from streamguard.models.wrapper import CalibratedModel
+from stream.models.train import train_all_models
+from stream.models.wrapper import CalibratedModel
 
-logger = logging.getLogger("streamguard.serving")
+logger = logging.getLogger("stream.serving")
 
 # Prometheus metrics exposed by Serving Gateway
 REQ_COUNTER = Counter(
-    "streamguard_requests_total",
+    "stream_ml_requests_total",
     "Total inference requests served",
     ["model", "status"],
 )
 STAGE_LATENCY = Histogram(
-    "streamguard_stage_latency_ms",
+    "stream_ml_stage_latency_ms",
     "Inference pipeline stage latency in milliseconds",
     ["model", "stage"],
     buckets=(0.05, 0.1, 0.25, 0.5, 1.0, 2.0, 5.0, 10.0, 15.0, 25.0, 50.0, 100.0, 250.0),
 )
 TOTAL_LATENCY = Histogram(
-    "streamguard_inference_latency_ms",
+    "stream_ml_inference_latency_ms",
     "End-to-end inference latency in milliseconds",
     ["model"],
     buckets=(0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 15.0, 25.0, 40.0, 75.0, 150.0, 300.0),
 )
 ROUTING_WEIGHT_GAUGE = Gauge(
-    "streamguard_serving_routing_weight",
+    "stream_ml_serving_routing_weight",
     "Active traffic routing weight in Serving Gateway",
     ["model"],
 )
 TELEMETRY_DROPPED = Counter(
-    "streamguard_telemetry_dropped_total",
+    "stream_ml_telemetry_dropped_total",
     "Telemetry events dropped due to queue backpressure",
 )
 TELEMETRY_QUEUE_DEPTH = Gauge(
-    "streamguard_telemetry_queue_depth",
+    "stream_ml_telemetry_queue_depth",
     "Current async telemetry buffer depth",
 )
 
@@ -216,7 +216,7 @@ async def lifespan(_app: FastAPI):
             await state.redis.aclose()
 
 
-app = FastAPI(title="StreamGuard Inference Gateway", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Stream-ML Inference Gateway", version="0.1.0", lifespan=lifespan)
 
 
 @app.get("/health")

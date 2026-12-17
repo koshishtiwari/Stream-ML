@@ -20,51 +20,51 @@ from fastapi.responses import HTMLResponse
 from prometheus_client import CONTENT_TYPE_LATEST, Counter, Gauge, Histogram, generate_latest
 from pydantic import BaseModel
 
-from streamguard.common.config import FEATURE_COLUMNS, get_settings
-from streamguard.common.schemas import IncidentStatus, RoutingPolicy
-from streamguard.detectors.data_drift import DataDriftDetector, DataDriftResult
-from streamguard.detectors.latency import STAGES, LatencySLOMonitor, LatencySLOSnapshot
-from streamguard.detectors.performance import PerformanceMonitor, PerformanceSnapshot
-from streamguard.models.train import train_all_models
-from streamguard.monitor.storage import IncidentStore
-from streamguard.monitor.ui import CONSOLE_HTML
-from streamguard.rca.analyzer import RootCauseAnalyzer
-from streamguard.remediation.controller import RemediationController
+from stream.common.config import FEATURE_COLUMNS, get_settings
+from stream.common.schemas import IncidentStatus, RoutingPolicy
+from stream.detectors.data_drift import DataDriftDetector, DataDriftResult
+from stream.detectors.latency import STAGES, LatencySLOMonitor, LatencySLOSnapshot
+from stream.detectors.performance import PerformanceMonitor, PerformanceSnapshot
+from stream.models.train import train_all_models
+from stream.monitor.storage import IncidentStore
+from stream.monitor.ui import CONSOLE_HTML
+from stream.rca.analyzer import RootCauseAnalyzer
+from stream.remediation.controller import RemediationController
 
-logger = logging.getLogger("streamguard.monitor")
+logger = logging.getLogger("stream.monitor")
 
 # Prometheus metrics exported by Monitor Control Plane
 MONITOR_LAG_MS = Histogram(
-    "streamguard_monitoring_lag_ms",
+    "stream_ml_monitoring_lag_ms",
     "End-to-end telemetry ingestion lag from prediction to monitor in ms",
     buckets=(5, 15, 30, 60, 100, 200, 500, 1000, 2500),
 )
-FEATURE_PSI_GAUGE = Gauge("streamguard_feature_psi", "Per-feature PSI drift score", ["feature"])
+FEATURE_PSI_GAUGE = Gauge("stream_ml_feature_psi", "Per-feature PSI drift score", ["feature"])
 FEATURE_W1_GAUGE = Gauge(
-    "streamguard_feature_wasserstein_norm", "Normalized Wasserstein distance per feature", ["feature"]
+    "stream_ml_feature_wasserstein_norm", "Normalized Wasserstein distance per feature", ["feature"]
 )
-FEATURE_NULL_GAUGE = Gauge("streamguard_feature_null_rate", "Null/NaN rate per feature", ["feature"])
-FEATURE_OOR_GAUGE = Gauge("streamguard_feature_oor_rate", "Out-of-range rate per feature", ["feature"])
-PCA_RECON_Z_GAUGE = Gauge("streamguard_multivariate_pca_z", "Multivariate PCA reconstruction error z-score")
-MMD_Z_GAUGE = Gauge("streamguard_multivariate_mmd_z", "Multivariate RBF-MMD z-score")
-CBPE_ACC_GAUGE = Gauge("streamguard_cbpe_estimated_accuracy", "Label-free CBPE estimated accuracy")
-CBPE_F1_GAUGE = Gauge("streamguard_cbpe_estimated_f1", "Label-free CBPE estimated F1")
-CBPE_AUC_GAUGE = Gauge("streamguard_cbpe_estimated_roc_auc", "Label-free CBPE estimated ROC-AUC")
-ATC_ACC_GAUGE = Gauge("streamguard_atc_estimated_accuracy", "Label-free ATC estimated accuracy")
-REALIZED_ACC_GAUGE = Gauge("streamguard_realized_accuracy", "Realized accuracy from delayed ground-truth labels", ["model"])
-REALIZED_F1_GAUGE = Gauge("streamguard_realized_f1", "Realized F1 from delayed ground-truth labels", ["model"])
-ESTIMATION_GAP_GAUGE = Gauge("streamguard_estimation_gap_accuracy", "CBPE estimated minus realized accuracy")
-LATENCY_P50_GAUGE = Gauge("streamguard_monitor_latency_p50_ms", "Rolling p50 inference latency (ms)")
-LATENCY_P95_GAUGE = Gauge("streamguard_monitor_latency_p95_ms", "Rolling p95 inference latency (ms)")
-LATENCY_P99_GAUGE = Gauge("streamguard_monitor_latency_p99_ms", "Rolling p99 inference latency (ms)")
-STAGE_P95_GAUGE = Gauge("streamguard_monitor_stage_p95_ms", "Rolling p95 latency per stage (ms)", ["stage"])
-SLO_BURN_GAUGE = Gauge("streamguard_slo_burn_rate", "Latency SLO error-budget burn rate", ["window"])
-ERROR_RATE_GAUGE = Gauge("streamguard_monitor_error_rate", "Rolling inference error rate")
-ROUTING_WEIGHT_CTRL = Gauge("streamguard_control_routing_weight", "Control-plane target routing weight", ["model"])
-CIRCUIT_OPEN_GAUGE = Gauge("streamguard_circuit_breaker_open", "1 if autonomous remediation circuit breaker is open")
-INCIDENTS_COUNTER = Counter("streamguard_incidents_total", "Total detected incidents", ["incident_type", "severity"])
-REMEDIATIONS_COUNTER = Counter("streamguard_remediations_total", "Total autonomous remediations", ["action", "outcome"])
-MTTR_HIST = Histogram("streamguard_incident_mttr_seconds", "Mean time to recovery in seconds", buckets=(2, 5, 10, 15, 25, 40, 60, 120))
+FEATURE_NULL_GAUGE = Gauge("stream_ml_feature_null_rate", "Null/NaN rate per feature", ["feature"])
+FEATURE_OOR_GAUGE = Gauge("stream_ml_feature_oor_rate", "Out-of-range rate per feature", ["feature"])
+PCA_RECON_Z_GAUGE = Gauge("stream_ml_multivariate_pca_z", "Multivariate PCA reconstruction error z-score")
+MMD_Z_GAUGE = Gauge("stream_ml_multivariate_mmd_z", "Multivariate RBF-MMD z-score")
+CBPE_ACC_GAUGE = Gauge("stream_ml_cbpe_estimated_accuracy", "Label-free CBPE estimated accuracy")
+CBPE_F1_GAUGE = Gauge("stream_ml_cbpe_estimated_f1", "Label-free CBPE estimated F1")
+CBPE_AUC_GAUGE = Gauge("stream_ml_cbpe_estimated_roc_auc", "Label-free CBPE estimated ROC-AUC")
+ATC_ACC_GAUGE = Gauge("stream_ml_atc_estimated_accuracy", "Label-free ATC estimated accuracy")
+REALIZED_ACC_GAUGE = Gauge("stream_ml_realized_accuracy", "Realized accuracy from delayed ground-truth labels", ["model"])
+REALIZED_F1_GAUGE = Gauge("stream_ml_realized_f1", "Realized F1 from delayed ground-truth labels", ["model"])
+ESTIMATION_GAP_GAUGE = Gauge("stream_ml_estimation_gap_accuracy", "CBPE estimated minus realized accuracy")
+LATENCY_P50_GAUGE = Gauge("stream_ml_monitor_latency_p50_ms", "Rolling p50 inference latency (ms)")
+LATENCY_P95_GAUGE = Gauge("stream_ml_monitor_latency_p95_ms", "Rolling p95 inference latency (ms)")
+LATENCY_P99_GAUGE = Gauge("stream_ml_monitor_latency_p99_ms", "Rolling p99 inference latency (ms)")
+STAGE_P95_GAUGE = Gauge("stream_ml_monitor_stage_p95_ms", "Rolling p95 latency per stage (ms)", ["stage"])
+SLO_BURN_GAUGE = Gauge("stream_ml_slo_burn_rate", "Latency SLO error-budget burn rate", ["window"])
+ERROR_RATE_GAUGE = Gauge("stream_ml_monitor_error_rate", "Rolling inference error rate")
+ROUTING_WEIGHT_CTRL = Gauge("stream_ml_control_routing_weight", "Control-plane target routing weight", ["model"])
+CIRCUIT_OPEN_GAUGE = Gauge("stream_ml_circuit_breaker_open", "1 if autonomous remediation circuit breaker is open")
+INCIDENTS_COUNTER = Counter("stream_ml_incidents_total", "Total detected incidents", ["incident_type", "severity"])
+REMEDIATIONS_COUNTER = Counter("stream_ml_remediations_total", "Total autonomous remediations", ["action", "outcome"])
+MTTR_HIST = Histogram("stream_ml_incident_mttr_seconds", "Mean time to recovery in seconds", buckets=(2, 5, 10, 15, 25, 40, 60, 120))
 
 
 class CanaryRequest(BaseModel):
@@ -357,7 +357,7 @@ async def lifespan(_app: FastAPI):
         monitor.store.close()
 
 
-app = FastAPI(title="StreamGuard Monitor & Control Plane", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Stream-ML Monitor & Control Plane", version="0.1.0", lifespan=lifespan)
 
 
 @app.get("/", response_class=HTMLResponse)

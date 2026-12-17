@@ -1,4 +1,4 @@
-"""Unit and component tests for StreamGuard detectors, estimators, RCA, and remediation safeguards."""
+"""Unit and component tests for Stream-ML detectors, estimators, RCA, and remediation safeguards."""
 
 from __future__ import annotations
 
@@ -9,20 +9,20 @@ import joblib
 import numpy as np
 import pytest
 
-from streamguard.common.config import FEATURE_COLUMNS, Settings
-from streamguard.common.schemas import IncidentStatus, IncidentType, RoutingPolicy
-from streamguard.detectors.data_drift import (
+from stream.common.config import FEATURE_COLUMNS, Settings
+from stream.common.schemas import IncidentStatus, IncidentType, RoutingPolicy
+from stream.detectors.data_drift import (
     DataDriftDetector,
     bh_fdr_adjust,
     compute_psi,
     compute_rbf_mmd2,
 )
-from streamguard.detectors.latency import LatencySLOMonitor
-from streamguard.detectors.performance import PerformanceMonitor, estimate_atc, estimate_cbpe
-from streamguard.models.dataset import get_elec2_splits
-from streamguard.models.train import train_all_models
-from streamguard.rca.analyzer import RootCauseAnalyzer, estimate_changepoint_timestamp
-from streamguard.remediation.controller import RemediationController
+from stream.detectors.latency import LatencySLOMonitor
+from stream.detectors.performance import PerformanceMonitor, estimate_atc, estimate_cbpe
+from stream.models.dataset import get_elec2_splits
+from stream.models.train import train_all_models
+from stream.rca.analyzer import RootCauseAnalyzer, estimate_changepoint_timestamp
+from stream.remediation.controller import RemediationController
 
 
 @pytest.fixture(scope="module")

@@ -16,10 +16,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from streamguard.common.config import FEATURE_COLUMNS, Settings
-from streamguard.detectors.data_drift import DataDriftDetector
-from streamguard.models.dataset import get_elec2_splits
-from streamguard.models.train import train_all_models
+from stream.common.config import FEATURE_COLUMNS, Settings
+from stream.detectors.data_drift import DataDriftDetector
+from stream.models.dataset import get_elec2_splits
+from stream.models.train import train_all_models
 
 
 def _run_load(
@@ -273,8 +273,8 @@ def run_benchmarks(
 
     time.sleep(1.5)
     m_metrics = _http_get_text(monitor_host, monitor_port, "/metrics")
-    lag_p50 = _parse_prom_histogram_quantile(m_metrics, "streamguard_monitoring_lag_ms", 0.50)
-    lag_p95 = _parse_prom_histogram_quantile(m_metrics, "streamguard_monitoring_lag_ms", 0.95)
+    lag_p50 = _parse_prom_histogram_quantile(m_metrics, "stream_ml_monitoring_lag_ms", 0.50)
+    lag_p95 = _parse_prom_histogram_quantile(m_metrics, "stream_ml_monitoring_lag_ms", 0.95)
 
     docker_resources = _capture_docker_stats()
     detector_scaling = _benchmark_detector_scalability(settings)

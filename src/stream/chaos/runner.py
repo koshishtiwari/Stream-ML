@@ -16,8 +16,8 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.table import Table
 
-from streamguard.common.config import FEATURE_COLUMNS, get_settings
-from streamguard.models.dataset import get_elec2_splits
+from stream.common.config import FEATURE_COLUMNS, get_settings
+from stream.models.dataset import get_elec2_splits
 
 console = Console()
 
@@ -192,7 +192,7 @@ async def run_all_scenarios(
     rng = np.random.default_rng(2026)
 
     console.print(Panel.fit(
-        "[bold cyan]StreamGuard Closed-Loop ML Observability — Automated Chaos Engineering Suite[/bold cyan]\n"
+        "[bold cyan]Stream-ML Closed-Loop ML Observability — Automated Chaos Engineering Suite[/bold cyan]\n"
         f"Dataset: OpenML ELEC2 ({len(rows)} unseen stream events) | Serving: {serving_url} | Monitor: {monitor_url}",
         border_style="cyan",
     ))
@@ -527,7 +527,7 @@ async def run_all_scenarios(
         console.print(f"  Result: {'[green]PASS[/green]' if passed else '[red]FAIL[/red]'} | Incident={inc['incident_type'] if inc else None} ({inc['status'] if inc else None}) | Routing={st['routing']['weights']}")
 
     # Print rich summary table
-    table = Table(title="StreamGuard Chaos Engineering Verification Summary", show_lines=True)
+    table = Table(title="Stream-ML Chaos Engineering Verification Summary", show_lines=True)
     table.add_column("Scenario", style="bold")
     table.add_column("Result")
     table.add_column("Detected Type")

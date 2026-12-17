@@ -7,8 +7,8 @@ from typing import Any
 
 import numpy as np
 
-from streamguard.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS
-from streamguard.common.schemas import (
+from stream.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS
+from stream.common.schemas import (
     ComponentAttribution,
     FeatureAttribution,
     IncidentStatus,
@@ -17,10 +17,10 @@ from streamguard.common.schemas import (
     SegmentAttribution,
     Severity,
 )
-from streamguard.detectors.data_drift import DataDriftResult
-from streamguard.detectors.latency import STAGES, LatencySLOSnapshot
-from streamguard.detectors.performance import LabeledObservation, PerformanceSnapshot
-from streamguard.models.dataset import day_to_segment, period_to_regime
+from stream.detectors.data_drift import DataDriftResult
+from stream.detectors.latency import STAGES, LatencySLOSnapshot
+from stream.detectors.performance import LabeledObservation, PerformanceSnapshot
+from stream.models.dataset import day_to_segment, period_to_regime
 
 
 def estimate_changepoint_timestamp(

@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from sklearn.datasets import fetch_openml
 
-from streamguard.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS, Settings
+from stream.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS, Settings
 
 
 @dataclass

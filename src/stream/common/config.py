@@ -1,4 +1,4 @@
-"""Central configuration for StreamGuard services."""
+"""Central configuration for Stream-ML services."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ class Settings:
     )
     db_path: Path = field(
         default_factory=lambda: Path(
-            os.getenv("SQLITE_DB_PATH", str(ROOT_DIR / "artifacts" / "runtime" / "streamguard.db"))
+            os.getenv("SQLITE_DB_PATH", str(ROOT_DIR / "artifacts" / "runtime" / "stream.db"))
         )
     )
 
@@ -27,7 +27,7 @@ class Settings:
     labels_stream: str = "ml:labels"
     routing_key: str = "ml:routing_policy"
     fault_config_key: str = "ml:fault_config"
-    monitor_group: str = "streamguard_monitors"
+    monitor_group: str = "stream_ml_monitors"
     stream_maxlen: int = 50_000
 
     # Service endpoints

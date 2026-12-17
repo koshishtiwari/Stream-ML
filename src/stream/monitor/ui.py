@@ -5,7 +5,7 @@ CONSOLE_HTML = """<!DOCTYPE html>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>StreamGuard — Closed-Loop ML Observability & RCA Console</title>
+<title>Stream-ML — Closed-Loop ML Observability & RCA Console</title>
 <style>
   :root {
     --bg: #0b101b; --surface: #121a2b; --surface2: #192338; --border: #25324d;
@@ -53,7 +53,7 @@ CONSOLE_HTML = """<!DOCTYPE html>
 </head>
 <body>
 <header>
-  <h1>StreamGuard — Closed-Loop ML Observability &amp; RCA Console</h1>
+  <h1>Stream-ML — Closed-Loop ML Observability &amp; RCA Console</h1>
   <div class="links">
     <a href="http://localhost:3001" target="_blank">Grafana Dashboards ↗</a>
     <a href="/metrics" target="_blank">Prometheus /metrics ↗</a>

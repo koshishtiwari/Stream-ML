@@ -12,10 +12,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import accuracy_score, f1_score
 
-from streamguard.common.config import FEATURE_COLUMNS, Settings
-from streamguard.detectors.performance import estimate_atc, estimate_cbpe, estimate_entropy_proxy
-from streamguard.models.dataset import extract_feature_matrix, get_elec2_splits
-from streamguard.models.train import train_all_models
+from stream.common.config import FEATURE_COLUMNS, Settings
+from stream.detectors.performance import estimate_atc, estimate_cbpe, estimate_entropy_proxy
+from stream.models.dataset import extract_feature_matrix, get_elec2_splits
+from stream.models.train import train_all_models
 
 
 def run_estimator_evaluation() -> dict[str, Any]:

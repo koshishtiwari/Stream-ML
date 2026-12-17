@@ -1,7 +1,7 @@
 {
-  "uid": "streamguard-drift-perf",
-  "title": "StreamGuard — 02 Data Drift & Performance Estimation",
-  "tags": ["streamguard", "drift", "cbpe", "concept-drift"],
+  "uid": "stream-ml-drift-perf",
+  "title": "Stream-ML — 02 Data Drift & Performance Estimation",
+  "tags": ["stream", "drift", "cbpe", "concept-drift"],
   "timezone": "browser",
   "refresh": "2s",
   "time": { "from": "now-15m", "to": "now" },
@@ -13,7 +13,7 @@
       "title": "Univariate Feature Drift — PSI (Alert > 0.25)",
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_feature_psi", "legendFormat": "{{feature}}", "refId": "A" }],
+      "targets": [{ "expr": "stream_ml_feature_psi", "legendFormat": "{{feature}}", "refId": "A" }],
       "fieldConfig": { "defaults": { "unit": "short", "decimals": 3 } }
     },
     {
@@ -23,8 +23,8 @@
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
-        { "expr": "streamguard_multivariate_pca_z", "legendFormat": "PCA Recon Z", "refId": "A" },
-        { "expr": "streamguard_multivariate_mmd_z", "legendFormat": "RBF-MMD Z", "refId": "B" }
+        { "expr": "stream_ml_multivariate_pca_z", "legendFormat": "PCA Recon Z", "refId": "A" },
+        { "expr": "stream_ml_multivariate_mmd_z", "legendFormat": "RBF-MMD Z", "refId": "B" }
       ]
     },
     {
@@ -34,9 +34,9 @@
       "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
-        { "expr": "streamguard_cbpe_estimated_accuracy", "legendFormat": "CBPE Estimated Acc", "refId": "A" },
-        { "expr": "streamguard_atc_estimated_accuracy", "legendFormat": "ATC Estimated Acc", "refId": "B" },
-        { "expr": "streamguard_realized_accuracy", "legendFormat": "Realized Acc ({{model}})", "refId": "C" }
+        { "expr": "stream_ml_cbpe_estimated_accuracy", "legendFormat": "CBPE Estimated Acc", "refId": "A" },
+        { "expr": "stream_ml_atc_estimated_accuracy", "legendFormat": "ATC Estimated Acc", "refId": "B" },
+        { "expr": "stream_ml_realized_accuracy", "legendFormat": "Realized Acc ({{model}})", "refId": "C" }
       ],
       "fieldConfig": { "defaults": { "unit": "percentunit", "min": 0.3, "max": 1.0 } }
     },
@@ -47,7 +47,7 @@
       "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
-        { "expr": "streamguard_estimation_gap_accuracy", "legendFormat": "CBPE - Realized Gap", "refId": "A" }
+        { "expr": "stream_ml_estimation_gap_accuracy", "legendFormat": "CBPE - Realized Gap", "refId": "A" }
       ],
       "fieldConfig": { "defaults": { "unit": "percentunit" } }
     },
@@ -58,8 +58,8 @@
       "gridPos": { "h": 7, "w": 12, "x": 0, "y": 16 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
       "targets": [
-        { "expr": "streamguard_feature_null_rate", "legendFormat": "null: {{feature}}", "refId": "A" },
-        { "expr": "streamguard_feature_oor_rate", "legendFormat": "oor: {{feature}}", "refId": "B" }
+        { "expr": "stream_ml_feature_null_rate", "legendFormat": "null: {{feature}}", "refId": "A" },
+        { "expr": "stream_ml_feature_oor_rate", "legendFormat": "oor: {{feature}}", "refId": "B" }
       ],
       "fieldConfig": { "defaults": { "unit": "percentunit" } }
     },
@@ -69,7 +69,7 @@
       "title": "Normalized Wasserstein-1 Distance per Feature",
       "gridPos": { "h": 7, "w": 12, "x": 12, "y": 16 },
       "datasource": { "type": "prometheus", "uid": "prometheus" },
-      "targets": [{ "expr": "streamguard_feature_wasserstein_norm", "legendFormat": "{{feature}}", "refId": "A" }]
+      "targets": [{ "expr": "stream_ml_feature_wasserstein_norm", "legendFormat": "{{feature}}", "refId": "A" }]
     }
   ]
 }

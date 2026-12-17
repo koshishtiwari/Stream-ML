@@ -15,16 +15,16 @@ import numpy as np
 from river import drift as river_drift
 from scipy import stats
 
-from streamguard.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS, Settings
-from streamguard.detectors.data_drift import (
+from stream.common.config import CONTINUOUS_FEATURES, FEATURE_COLUMNS, Settings
+from stream.detectors.data_drift import (
     DataDriftDetector,
     bh_fdr_adjust,
     compute_domain_classifier_auc,
     compute_psi,
     compute_rbf_mmd2,
 )
-from streamguard.models.dataset import get_elec2_splits, period_to_regime
-from streamguard.models.train import train_all_models
+from stream.models.dataset import get_elec2_splits, period_to_regime
+from stream.models.train import train_all_models
 
 
 def _build_windows(df_rows: list[dict[str, Any]], window_size: int = 200, step: int = 100) -> list[list[dict[str, Any]]]:
@@ -90,11 +90,11 @@ def _eval_window_methods(
     timings["Wasserstein-1 (>0.35)"] = (time.perf_counter() - t0) * 1000.0
     alerts["Wasserstein-1 (>0.35)"] = any(v > 0.35 for v in w1s)
 
-    # 5. StreamGuard Combined (FDR + Effect Size + Regime Awareness)
+    # 5. Stream-ML Combined (FDR + Effect Size + Regime Awareness)
     t0 = time.perf_counter()
     sg_res = det.evaluate_window(window, timestamp=0.0, compute_mmd=False)
-    timings["StreamGuard (FDR+Effect+Regime)"] = (time.perf_counter() - t0) * 1000.0
-    alerts["StreamGuard (FDR+Effect+Regime)"] = sg_res.is_data_drift
+    timings["Stream-ML (FDR+Effect+Regime)"] = (time.perf_counter() - t0) * 1000.0
+    alerts["Stream-ML (FDR+Effect+Regime)"] = sg_res.is_data_drift
 
     # 6. PCA Reconstruction Error (Multivariate)
     t0 = time.perf_counter()
@@ -242,7 +242,7 @@ def run_evaluation() -> dict[str, Any]:
         "KS + BH-FDR (q<0.01)",
         "PSI (>0.25)",
         "Wasserstein-1 (>0.35)",
-        "StreamGuard (FDR+Effect+Regime)",
+        "Stream-ML (FDR+Effect+Regime)",
         "PCA Recon Error (MV)",
         "RBF-Kernel MMD (MV)",
         "Domain Classifier AUC (MV)",
@@ -336,7 +336,7 @@ def run_evaluation() -> dict[str, Any]:
             sp.set_color("#334155")
 
     short_labels = [
-        "KS raw", "KS+FDR", "PSI", "W1", "StreamGuard", "PCA (MV)", "MMD (MV)", "DomClf (MV)"
+        "KS raw", "KS+FDR", "PSI", "W1", "Stream-ML", "PCA (MV)", "MMD (MV)", "DomClf (MV)"
     ]
     x = np.arange(len(method_names))
 
@@ -358,7 +358,7 @@ def run_evaluation() -> dict[str, Any]:
     sel_methods = [
         ("KS + BH-FDR (q<0.01)", "#94a3b8", "--"),
         ("PSI (>0.25)", "#a78bfa", "-."),
-        ("StreamGuard (FDR+Effect+Regime)", "#2dd4bf", "-"),
+        ("Stream-ML (FDR+Effect+Regime)", "#2dd4bf", "-"),
         ("PCA Recon Error (MV)", "#fbbf24", "-"),
         ("RBF-Kernel MMD (MV)", "#f472b6", "-"),
     ]
