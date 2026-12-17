@@ -1,0 +1,124 @@
+[
+  {
+    "name": "1. Healthy Noisy Baseline",
+    "description": "Stationary ELEC2 stream + 5% Gaussian sensor noise",
+    "passed": true,
+    "fault_injected_at": null,
+    "incident_id": null,
+    "incident_type": "none",
+    "status": "NO_FALSE_ALARMS",
+    "time_to_detect_s": null,
+    "time_to_mitigate_s": null,
+    "time_to_recover_s": null,
+    "remediation_taken": "None (0 false-positive interventions)",
+    "final_routing": {
+      "champion": 1.0
+    },
+    "notes": "Suppressed regime logs: 0, Actionable alerts: 0"
+  },
+  {
+    "name": "2. Gradual Data Drift",
+    "description": "Smooth ramp (+2.4\u03c3 nswprice, +1.6\u03c3 nswdemand)",
+    "passed": true,
+    "fault_injected_at": 1797521797.7807229,
+    "incident_id": "INC-6A5D8E20",
+    "incident_type": "gradual_data_drift",
+    "status": "RESOLVED",
+    "time_to_detect_s": 4.33,
+    "time_to_mitigate_s": 4.63,
+    "time_to_recover_s": 10.52,
+    "remediation_taken": "Redistributed traffic to 75% fallback_robust / 25% champion to limit extrapolation variance under gradual_data_drift.",
+    "final_routing": {
+      "fallback_robust": 0.75,
+      "champion": 0.25
+    },
+    "notes": "Top RCA feature: nswprice"
+  },
+  {
+    "name": "3. Sudden Distribution Shift",
+    "description": "Abrupt step (+3.2\u03c3 nswprice, -2.2\u03c3 vicdemand)",
+    "passed": true,
+    "fault_injected_at": 1797521830.9070709,
+    "incident_id": "INC-B3BEEFC1",
+    "incident_type": "sudden_data_drift",
+    "status": "RESOLVED",
+    "time_to_detect_s": 2.36,
+    "time_to_mitigate_s": 2.66,
+    "time_to_recover_s": 8.59,
+    "remediation_taken": "Redistributed traffic to 90% fallback_robust / 10% champion to limit extrapolation variance under sudden_data_drift.",
+    "final_routing": {
+      "fallback_robust": 0.9,
+      "champion": 0.1
+    },
+    "notes": "Top RCA feature: nswprice"
+  },
+  {
+    "name": "4. Feature Pipeline Failure",
+    "description": "33% NaN vicdemand + 25% OOR vicprice + stuck transfer",
+    "passed": true,
+    "fault_injected_at": 1797521856.033859,
+    "incident_id": "INC-22F00E40",
+    "incident_type": "feature_pipeline_failure",
+    "status": "RESOLVED",
+    "time_to_detect_s": 0.92,
+    "time_to_mitigate_s": 1.22,
+    "time_to_recover_s": 7.13,
+    "remediation_taken": "Activated safe feature fallback mode and routed 100% traffic to clipped core-feature fallback_robust.",
+    "final_routing": {
+      "fallback_robust": 1.0
+    },
+    "notes": "Corrupted: ['vicprice', 'vicdemand']"
+  },
+  {
+    "name": "5. Concept Drift (Stable P(X))",
+    "description": "Inverted P(Y|X) with stationary inputs & 1.2s delayed labels",
+    "passed": true,
+    "fault_injected_at": 1797521877.1664221,
+    "incident_id": "INC-F2089636",
+    "incident_type": "concept_drift",
+    "status": "RESOLVED",
+    "time_to_detect_s": 5.74,
+    "time_to_mitigate_s": 6.24,
+    "time_to_recover_s": 12.11,
+    "remediation_taken": "Retrained 'challenger_adapted_v2' on recent labeled window (offline val acc=78.5%, AUC=0.834); launched 50% live canary rollout pending verification.",
+    "final_routing": {
+      "challenger_adapted_v2": 1.0
+    },
+    "notes": "CBPE gap=0.3564, Verification={'verified': True, 'adapted_model': 'challenger_adapted_v2', 'post_adapted_accuracy': 0.6972, 'pre_degraded_accuracy': 0.43, 'accuracy_gain': 0.2672, 'canary_samples': 142}"
+  },
+  {
+    "name": "6. Inference Latency Regression",
+    "description": "+35ms bottleneck in champion/feature_prep_ms",
+    "passed": true,
+    "fault_injected_at": 1797521910.2932968,
+    "incident_id": "INC-CA621466",
+    "incident_type": "latency_regression",
+    "status": "RESOLVED",
+    "time_to_detect_s": 1.55,
+    "time_to_mitigate_s": 1.85,
+    "time_to_recover_s": 7.73,
+    "remediation_taken": "Shifted 98% traffic to low-latency fallback_robust (2% health probe retained on champion).",
+    "final_routing": {
+      "fallback_robust": 0.98,
+      "champion": 0.02
+    },
+    "notes": "Culprit=champion/feature_prep_ms, Post p95=1.71ms"
+  },
+  {
+    "name": "7. Bad Challenger Auto-Rollback",
+    "description": "35% canary rollout of degraded challenger_bad",
+    "passed": true,
+    "fault_injected_at": 1797521932.4226592,
+    "incident_id": "INC-43FE367C",
+    "incident_type": "challenger_degradation",
+    "status": "RESOLVED",
+    "time_to_detect_s": 3.0,
+    "time_to_mitigate_s": 3.3,
+    "time_to_recover_s": 9.18,
+    "remediation_taken": "Automatic rollback: aborted canary 'challenger_bad' (acc=60.0%) and restored 100% traffic to 'champion' (acc=77.0%).",
+    "final_routing": {
+      "champion": 1.0
+    },
+    "notes": "Canary acc=0.6 vs champ=0.7696"
+  }
+]

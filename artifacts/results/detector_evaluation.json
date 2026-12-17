@@ -1,0 +1,151 @@
+{
+  "window_size": 200,
+  "window_methods": {
+    "KS (raw p<0.05)": {
+      "precision": 0.7667,
+      "recall": 0.92,
+      "f1": 0.8364,
+      "fpr_healthy_noisy": 0.6,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 0.6,
+      "recall_real_elec2": 1.0,
+      "mean_ms_per_window": 10.064
+    },
+    "KS + BH-FDR (q<0.01)": {
+      "precision": 0.8108,
+      "recall": 0.8,
+      "f1": 0.8054,
+      "fpr_healthy_noisy": 0.1333,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 0.0,
+      "recall_real_elec2": 1.0,
+      "mean_ms_per_window": 10.114
+    },
+    "PSI (>0.25)": {
+      "precision": 0.8333,
+      "recall": 0.8,
+      "f1": 0.8163,
+      "fpr_healthy_noisy": 0.0,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 0.0,
+      "recall_real_elec2": 1.0,
+      "mean_ms_per_window": 0.282
+    },
+    "Wasserstein-1 (>0.35)": {
+      "precision": 0.7848,
+      "recall": 0.8267,
+      "f1": 0.8052,
+      "fpr_healthy_noisy": 0.3333,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 0.3333,
+      "recall_real_elec2": 0.8,
+      "mean_ms_per_window": 3.307
+    },
+    "StreamGuard (FDR+Effect+Regime)": {
+      "precision": 1.0,
+      "recall": 0.9867,
+      "f1": 0.9933,
+      "fpr_healthy_noisy": 0.0,
+      "fpr_seasonal": 0.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 1.0,
+      "recall_real_elec2": 0.9333,
+      "mean_ms_per_window": 18.009
+    },
+    "PCA Recon Error (MV)": {
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1": 0.5714,
+      "fpr_healthy_noisy": 0.0,
+      "fpr_seasonal": 0.0,
+      "recall_0.5sigma": 0.0,
+      "recall_1.0sigma": 0.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 1.0,
+      "recall_real_elec2": 0.0,
+      "mean_ms_per_window": 2.522
+    },
+    "RBF-Kernel MMD (MV)": {
+      "precision": 0.8605,
+      "recall": 0.9867,
+      "f1": 0.9193,
+      "fpr_healthy_noisy": 0.0,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 0.9333,
+      "recall_real_elec2": 1.0,
+      "mean_ms_per_window": 2.767
+    },
+    "Domain Classifier AUC (MV)": {
+      "precision": 0.8621,
+      "recall": 1.0,
+      "f1": 0.9259,
+      "fpr_healthy_noisy": 0.0,
+      "fpr_seasonal": 1.0,
+      "recall_0.5sigma": 1.0,
+      "recall_1.0sigma": 1.0,
+      "recall_2.0sigma": 1.0,
+      "recall_mv_corr_only": 1.0,
+      "recall_real_elec2": 1.0,
+      "mean_ms_per_window": 24.205
+    }
+  },
+  "streaming_methods": {
+    "sudden_1.5sigma": {
+      "River ADWIN": {
+        "detected": true,
+        "delay_samples": 31,
+        "pre_onset_false_alarms": 0,
+        "ms_per_200_samples": 0.185
+      },
+      "River PageHinkley": {
+        "detected": true,
+        "delay_samples": 5,
+        "pre_onset_false_alarms": 0,
+        "ms_per_200_samples": 0.099
+      },
+      "River KSWIN": {
+        "detected": true,
+        "delay_samples": 387,
+        "pre_onset_false_alarms": 2,
+        "ms_per_200_samples": 69.526
+      }
+    },
+    "gradual_0_to_2.0sigma": {
+      "River ADWIN": {
+        "detected": true,
+        "delay_samples": 287,
+        "pre_onset_false_alarms": 0,
+        "ms_per_200_samples": 0.051
+      },
+      "River PageHinkley": {
+        "detected": true,
+        "delay_samples": 170,
+        "pre_onset_false_alarms": 0,
+        "ms_per_200_samples": 0.102
+      },
+      "River KSWIN": {
+        "detected": true,
+        "delay_samples": 207,
+        "pre_onset_false_alarms": 2,
+        "ms_per_200_samples": 15.591
+      }
+    }
+  }
+}

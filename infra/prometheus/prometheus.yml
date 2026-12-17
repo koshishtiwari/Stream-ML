@@ -1,0 +1,12 @@
+global:
+  scrape_interval: 2s
+  evaluation_interval: 2s
+
+scrape_configs:
+  - job_name: "streamguard-serving"
+    static_configs:
+      - targets: ["serving:8000"]
+
+  - job_name: "streamguard-monitor"
+    static_configs:
+      - targets: ["monitor:8001"]
